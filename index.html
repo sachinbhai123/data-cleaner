@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Cleaning and Duplicate Checker</title>
+<meta name="description" content="Browser-based tool that finds duplicate rows and missing values in CSV data and exports a cleaned file.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Data Cleaning and Duplicate Checker</h1>
+<p class="sub">Paste or upload a CSV. The tool finds duplicate rows and missing values, tidies spacing and capitalisation, and exports a clean file. Your data stays in this browser and is never uploaded.</p>
+
+<div class="card">
+<textarea id="in" aria-label="CSV data" placeholder="Paste CSV here (first row = column names)"></textarea>
+<input type="file" id="file" accept=".csv,text/csv">
+<button id="sample" class="alt" type="button">Load sample data</button>
+<button id="run" type="button">Analyse</button>
+</div>
+
+<div class="card" id="opts" hidden>
+<label>Duplicate key column <select id="key"></select></label>
+<label><input type="checkbox" id="trim" checked> Trim extra spaces</label>
+<label><input type="checkbox" id="case" checked> Fix capitalisation (names, cities)</label>
+<label><input type="checkbox" id="lower" checked> Lowercase emails</label>
+<div><button id="clean" type="button">Clean data</button><button id="dl" class="alt" type="button" disabled>Download cleaned CSV</button></div>
+<p class="msg" id="msg"></p>
+</div>
+
+<div class="card" id="res" hidden>
+<div class="stats" id="stats"></div>
+<p class="legend"><span style="background:var(--bad)">Duplicate</span><span style="background:var(--warn)">Missing value</span><span style="background:var(--ok)">Auto-fixed</span></p>
+<div class="wrap"><table id="tbl"></table></div>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
